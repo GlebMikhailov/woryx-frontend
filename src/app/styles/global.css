@@ -1,0 +1,16 @@
+:root {
+  color-scheme: dark;
+  --pink: #ff70bb;
+  --mint: #00cdab;
+  --line: #39303a;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #100e12;
+  color: #f6f1f3;
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+}
