@@ -5,41 +5,31 @@
   flex-direction: column;
   background: radial-gradient(ellipse at 82% 50%, #26132277, transparent 54%);
 }
-.header,
 .footer,
-.brand,
 .eyebrow {
   display: flex;
   align-items: center;
 }
-.header,
 .footer {
   justify-content: space-between;
   margin-inline: var(--gutter);
 }
-.header {
-  height: 88px;
-  flex: none;
-}
-.brand {
-  gap: 10px;
-  font-size: 30px;
-  font-weight: 750;
-  letter-spacing: -2px;
-}
-.brand svg {
-  color: var(--pink);
+.target {
+  width: 100%;
+  scroll-margin-top: var(--header-h);
 }
 .pitch {
   display: grid;
   justify-items: center;
   align-content: center;
   text-align: center;
-  min-height: calc(100svh - 88px);
-  padding: clamp(44px, 6vw, 92px) var(--gutter) clamp(36px, 5vw, 80px);
+  min-height: 100svh;
+  padding: calc(var(--header-h) + clamp(28px, 4vw, 64px)) var(--gutter)
+    clamp(36px, 5vw, 80px);
 }
 .pitch form {
   width: 100%;
+  margin-inline: auto;
 }
 .eyebrow {
   font-family: var(--mono);
@@ -80,10 +70,7 @@
   font-size: 12px;
 }
 @media (max-width: 700px) {
-  .header {
-    height: 66px;
-  }
   .pitch {
-    min-height: calc(100svh - 66px);
+    padding-block: calc(var(--header-h) + 20px) 48px;
   }
 }

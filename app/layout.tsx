@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "woryx — Browser automation",
   description:
     "A developer-first SDK for building and scaling browser automation workflows.",
+  icons: {
+    icon: [{ url: "/icons/woryx-iris.svg", type: "image/svg+xml" }],
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
