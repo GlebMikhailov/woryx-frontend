@@ -1,0 +1,212 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: #f3e7ef;
+  font-family: system-ui, sans-serif;
+  font-size: 10px;
+}
+.scene:not([data-live="true"]) * {
+  animation-play-state: paused;
+}
+.panel {
+  fill: #1b1520;
+  stroke: #4a3a48;
+  stroke-width: 1;
+}
+.bar {
+  fill: #2a1f2c;
+}
+.ghost {
+  fill: #3a2c3c;
+}
+.slot {
+  fill: #161219;
+  stroke: #584151;
+  stroke-width: 1;
+}
+.rule {
+  fill: none;
+  stroke: #4a3a48;
+  stroke-width: 1;
+}
+.mono {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.3px;
+  fill: #bca8b7;
+}
+.pink {
+  fill: #ff70bb;
+}
+.mint {
+  fill: #00cdab;
+}
+.dim {
+  fill: #bca8b7;
+}
+.strokePink {
+  fill: none;
+  stroke: #ff70bb;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.strokeMint {
+  fill: none;
+  stroke: #00cdab;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.appear {
+  animation: appear var(--dur, 6s) linear infinite;
+  animation-delay: var(--d, 0s);
+}
+.dissolve {
+  animation: dissolve var(--dur, 7s) ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.pulse {
+  animation: pulse var(--dur, 3s) ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.travel {
+  animation: travel var(--dur, 4s) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  animation-delay: var(--d, 0s);
+}
+.sweep {
+  animation: sweep var(--dur, 6s) ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.draw {
+  stroke-dasharray: var(--len, 40);
+  animation: draw var(--dur, 6s) ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.dash {
+  stroke-dasharray: 4 4;
+  animation: dash 1.6s linear infinite;
+}
+.dashDissolve {
+  stroke-dasharray: 5 5;
+  animation:
+    dash 1.6s linear infinite,
+    dissolve var(--dur, 7s) ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 2.2s linear infinite;
+}
+.swap {
+  animation: swap var(--dur, 6s) steps(1) infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes appear {
+  0%,
+  6% {
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes dissolve {
+  0%,
+  34% {
+    opacity: 1;
+  }
+  48%,
+  84% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes travel {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(var(--dx, 100px));
+    opacity: 0;
+  }
+}
+@keyframes sweep {
+  0%,
+  10% {
+    transform: translate(0, 0);
+  }
+  45%,
+  55% {
+    transform: translate(var(--dx, 0px), var(--dy, 0px));
+  }
+  90%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes draw {
+  0%,
+  12% {
+    stroke-dashoffset: var(--len, 40);
+  }
+  42%,
+  88% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: var(--len, 40);
+  }
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -8;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes swap {
+  0%,
+  46% {
+    opacity: 1;
+  }
+  50%,
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene * {
+    animation: none;
+  }
+}

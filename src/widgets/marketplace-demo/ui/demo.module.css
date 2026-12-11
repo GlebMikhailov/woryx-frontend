@@ -227,8 +227,17 @@
   color: #e7afcd;
   margin-right: 7px;
 }
+.codeStack {
+  display: grid;
+}
+.codeStack > .code {
+  grid-area: 1 / 1;
+  min-height: 0;
+}
+.codeStack > .code:not([data-active="true"]) {
+  visibility: hidden;
+}
 .code {
-  min-height: 7em;
   margin: 0;
   padding: 12px 0;
   font: 13px/1.65 var(--mono);
@@ -271,15 +280,36 @@
   min-height: 100svh;
   overflow: clip;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(min-content, 1fr);
   background: #120f14;
+}
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 9px var(--gutter);
+  border-bottom: 1px solid var(--line);
+  color: #9e919e;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.noticeTag {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #100e12;
+  background: var(--mint);
+  border-radius: 3px;
+  padding: 3px 7px;
 }
 .terminal {
   display: flex;
   flex-direction: column;
 }
 .browser {
-  --focus: 50% 50%;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -289,19 +319,6 @@
   background:
     radial-gradient(ellipse at 75% 12%, #432e49 0, transparent 62%),
     radial-gradient(ellipse at 4% 90%, #6b3356 0, transparent 64%), #201821;
-}
-.browser[data-frame="login"],
-.browser[data-frame="otp"] {
-  --focus: 48% 58%;
-}
-.browser[data-frame="storefront"] {
-  --focus: 72% 45%;
-}
-.browser[data-frame="catalog"] {
-  --focus: 50% 68%;
-}
-.browser[data-frame="export"] {
-  --focus: 65% 56%;
 }
 .contours {
   position: absolute;
@@ -313,17 +330,13 @@
   stroke: #e9a7d1;
   stroke-width: 1;
   opacity: 0.17;
-  transform: scale(var(--zoom, 1));
-  transform-origin: 30% 70%;
 }
 .scene {
   width: 100%;
-  height: clamp(250px, 61svh, 960px);
-  transform: scale(var(--zoom, 1));
-  transform-origin: var(--focus);
+  height: 460px;
 }
 .dock {
-  border-top: 1px solid #594354;
+  border-bottom: 1px solid #594354;
   padding: clamp(14px, 2.4svh, 32px) var(--gutter);
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
@@ -332,6 +345,8 @@
 }
 .dock h2 {
   margin: 0;
+  /* Two lines reserved: some step labels wrap, and the dock must not change height per frame. */
+  min-height: 2em;
   font-size: clamp(28px, 4.4vw, 82px);
   line-height: 1;
   letter-spacing: -0.055em;
@@ -345,21 +360,21 @@
     grid-template-columns: 1fr;
     gap: 12px;
   }
+  .notice {
+    gap: 8px;
+    font-size: 11.5px;
+    padding-block: 8px;
+  }
   .scene {
-    height: min(52svh, 80vw);
-    min-height: 220px;
+    height: 300px;
   }
 }
 @media (max-height: 530px) and (orientation: landscape) {
   .scene {
-    height: 49svh;
-    min-height: 140px;
+    height: 200px;
   }
   .dock {
     padding-block: 6px;
-  }
-  .code {
-    min-height: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -370,9 +385,5 @@
     position: relative;
     top: auto !important;
     min-height: 0;
-  }
-  .scene,
-  .contours {
-    transform: none;
   }
 }

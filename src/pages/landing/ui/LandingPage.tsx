@@ -1,4 +1,5 @@
 import { MarketplaceDemo } from "@/widgets/marketplace-demo";
+import { Roadmap } from "@/widgets/roadmap";
 import { EarlyAccessForm } from "@/features/early-access";
 import { authPath } from "@/shared/config/routes";
 import { GlitchAction } from "@/shared/ui/glitch-action";
@@ -20,7 +21,6 @@ export function LandingPage() {
         <GlitchAction href={authPath}>Log in</GlitchAction>
       </header>
       <main>
-        <MarketplaceDemo />
         <section className={styles.pitch}>
           <div className={styles.eyebrow}>DEVELOPER PREVIEW</div>
           <h1>
@@ -34,6 +34,8 @@ export function LandingPage() {
           </p>
           <EarlyAccessForm />
         </section>
+        <MarketplaceDemo />
+        <Roadmap />
       </main>
       <footer className={styles.footer}>
         <span>© woryx</span>

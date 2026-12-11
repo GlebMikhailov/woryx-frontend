@@ -43,13 +43,6 @@ export function MarketplaceDemo() {
       const frame = locateFrame(time);
       screen.style.top = top + "px";
       screen.style.setProperty("--frame-time", frame.elapsed + "ms");
-      const duration = frames[frame.step].duration;
-      const phase = duration ? Math.min(1, frame.elapsed / duration) : 0;
-      const zoom = Math.sin(Math.PI * phase) ** 2;
-      screen.style.setProperty(
-        "--zoom",
-        String(motion.matches ? 1 : 1 + 0.095 * zoom),
-      );
       setStep(frame.step);
     }
     function schedule() {
@@ -78,6 +71,15 @@ export function MarketplaceDemo() {
       aria-label="Woryx marketplace automation walkthrough"
     >
       <div ref={stage} className={styles.stage}>
+        <p className={styles.notice}>
+          <span className={styles.noticeTag}>Simulated demo</span>
+          market.example is fictional — everything below is rendered locally and
+          no real site is contacted.
+        </p>
+        <div className={styles.dock}>
+          <h2>{frames[step].label}</h2>
+          <SdkPanel step={step} />
+        </div>
         <div className={styles.terminal}>
           <div className={styles.bar}>
             <span className={styles.lights} aria-hidden="true">
@@ -105,10 +107,6 @@ export function MarketplaceDemo() {
             </svg>
             <MarketplaceScene step={step} />
           </div>
-        </div>
-        <div className={styles.dock}>
-          <h2>{frames[step].label}</h2>
-          <SdkPanel step={step} />
         </div>
       </div>
     </section>
