@@ -76,10 +76,6 @@ export function MarketplaceDemo() {
           market.example is fictional — everything below is rendered locally and
           no real site is contacted.
         </p>
-        <div className={styles.dock}>
-          <h2>{frames[step].label}</h2>
-          <SdkPanel step={step} />
-        </div>
         <div className={styles.terminal}>
           <div className={styles.bar}>
             <span className={styles.lights} aria-hidden="true">
@@ -107,6 +103,10 @@ export function MarketplaceDemo() {
             </svg>
             <MarketplaceScene step={step} />
           </div>
+        </div>
+        <div className={styles.dock}>
+          <h2>{frames[step].label}</h2>
+          <SdkPanel step={step} />
         </div>
       </div>
     </section>

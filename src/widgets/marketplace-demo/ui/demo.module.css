@@ -4,9 +4,9 @@
 }
 .bar {
   height: 38px;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
+  gap: 12px;
   padding-inline: var(--gutter);
   background: #191419;
   color: #b7a8b7;
@@ -15,6 +15,7 @@
 }
 .address {
   color: #d3becd;
+  min-width: 0;
 }
 .lights {
   display: flex;
@@ -284,7 +285,7 @@
   min-height: 100svh;
   overflow: clip;
   display: grid;
-  grid-template-rows: auto auto minmax(min-content, 1fr);
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
   background: #120f14;
 }
 .notice {
@@ -340,7 +341,7 @@
   height: 460px;
 }
 .dock {
-  border-bottom: 1px solid #594354;
+  border-top: 1px solid #594354;
   padding: clamp(14px, 2.4svh, 32px) var(--gutter);
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);

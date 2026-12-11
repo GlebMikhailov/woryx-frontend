@@ -33,7 +33,7 @@ export function SdkPanel({ step }: { step: number }) {
         <span>Woryx SDK</span>
       </div>
       {/* Every frame stays mounted and stacked so the panel is as tall as the
-          longest one: the browser below must not shift as the scrub advances. */}
+          longest one: the stage must not shift as the scrub advances. */}
       <div className={styles.codeStack}>
         {frames.map((frame, index) => {
           const firstLine = frames
