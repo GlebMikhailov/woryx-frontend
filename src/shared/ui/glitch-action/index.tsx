@@ -1,13 +1,13 @@
 import styles from "./action.module.css";
 
-type ActionProps = { children: string; href?: string };
+type ActionProps = { children: string; href?: string; icon?: string };
 
-export function GlitchAction({ children, href }: ActionProps) {
+export function GlitchAction({ children, href, icon = "↗" }: ActionProps) {
   const content = (
     <>
       <span>{children}</span>
       <span className={styles.icon} aria-hidden="true">
-        ↗
+        {icon}
       </span>
     </>
   );

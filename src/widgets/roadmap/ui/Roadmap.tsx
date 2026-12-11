@@ -55,9 +55,9 @@ export function Roadmap() {
     >
       <div className={styles.eyebrow}>ROADMAP</div>
       <h2>
-        What the SDK does today,
+        The hard parts are done.
         <br />
-        <em>and what it is becoming.</em>
+        <em>Here is what is next.</em>
       </h2>
       <ol className={styles.list}>
         {stages.map((stage, index) => {

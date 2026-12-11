@@ -41,12 +41,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className={styles.actions}>
-          <a className={styles.cta} href="#early-access">
-            Get early access
-          </a>
-          <span className={styles.login}>
-            <GlitchAction href={authPath}>Log in</GlitchAction>
-          </span>
+          <GlitchAction href={authPath}>Log in</GlitchAction>
         </div>
       </div>
     </header>

@@ -3,7 +3,9 @@
   --pink: #ff70bb;
   --mint: #00cdab;
   --line: #39303a;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  /* --font-sans/--font-mono come from next/font on <html>. */
+  --sans: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
+  --mono: var(--font-mono), ui-monospace, "SFMono-Regular", Consolas, monospace;
   --header-inset: 14px;
   --header-bar: 64px;
   --header-bar-scrolled: 56px;
@@ -20,9 +22,17 @@
 * {
   box-sizing: border-box;
 }
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
 body {
   margin: 0;
   background: #100e12;
   color: #f6f1f3;
-  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--sans);
 }

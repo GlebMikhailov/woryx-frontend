@@ -43,7 +43,7 @@
 }
 .wordmark,
 .headline {
-  font-family: system-ui, sans-serif;
+  font-family: var(--sans);
   font-weight: 650;
 }
 .wordmark {
@@ -246,6 +246,10 @@
   border-inline-start: 2px solid #c780a9;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+/* The UA sheet pins <code> to generic monospace, which beats the inherited --mono. */
+.code code {
+  font: inherit;
 }
 .codeLine {
   display: grid;
