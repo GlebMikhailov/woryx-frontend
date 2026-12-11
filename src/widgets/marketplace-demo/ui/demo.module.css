@@ -262,16 +262,6 @@
   text-align: center;
   user-select: none;
 }
-.keyword {
-  color: #e8a4d4;
-}
-.literal {
-  color: #9bdeca;
-}
-.method {
-  color: #ccbcfb;
-}
-
 .track {
   --frame-time: 0ms;
   position: relative;

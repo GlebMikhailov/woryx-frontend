@@ -35,35 +35,35 @@ export const en = {
   capabilities: {
     "headless-chrome": {
       title: "Chrome without the window",
-      text: "Same rendering pipeline, same DOM as the real browser — there is simply nothing on screen.",
+      text: "Same rendering pipeline, same DOM as the real browser — there is simply nothing on screen. No display server, no virtual framebuffer, no desktop session to keep alive between runs. A scenario fits on the cheapest container you can rent, and shipping it is one process start instead of a machine with a monitor bolted to it.",
     },
     otp: {
       title: "OTP and SMS passthrough",
-      text: "The code lands inside the running scenario, so sign-in completes while nobody is watching.",
+      text: "The code lands inside the running scenario, so sign-in completes while nobody is watching. Nothing polls a mailbox on the side, nothing waits for a person to read six digits off a phone: the session asks for the code, gets it, and carries on to the next page.",
     },
     profiles: {
       title: "Portable fingerprint profiles",
-      text: "Platform, timezone and canvas pin to the profile, not the machine — move it to another host and nothing shifts.",
+      text: "Platform, timezone and canvas pin to the profile, not the machine — move it to another host and nothing shifts. The same identity keeps its history across a laptop, a CI runner and a rented box, so a rescheduled run does not arrive looking like a device nobody has ever seen.",
     },
     traces: {
       title: "Session traces",
-      text: "Every run writes a JSONL trace, so a broken session gets replayed instead of argued about.",
+      text: "Every run writes a JSONL trace, so a broken session gets replayed instead of argued about. One line per event, each with its own timestamp: what was read, what was clicked, what the page looked like at that moment. Attach the file to a ticket and the failure is reproducible without a screen recording.",
     },
     challenges: {
       title: "Anti-bot challenge handling",
-      text: "Managed challenges and interstitials get recognised and driven through — not waited out with a sleep and a hope.",
+      text: "Managed challenges and interstitials get recognised and driven through — not waited out with a sleep and a hope. The scenario never branches on a challenge appearing; the run simply continues on the other side of it, and the trace records which one it passed.",
     },
     proxies: {
       title: "Proxy pools and rotation",
-      text: "Egress per session, with the rotation policy declared next to the scenario that needs it.",
+      text: "Egress per session, with the rotation policy declared next to the scenario that needs it. A pool is named once and reused everywhere, so a hundred sessions do not leave through one exit address by accident — and a burned one drops out of the rotation without a redeploy.",
     },
     concurrency: {
       title: "Parallel sessions",
-      text: "One workflow, many browsers at once, with a concurrency cap and retries handling the failures.",
+      text: "One workflow, many browsers at once, with a concurrency cap and retries handling the failures. The cap is a number in the run, not a queue somebody operates: fan the same scenario out across the sessions you can afford and collect results as they land.",
     },
     api: {
       title: "Python SDK and HTTP API",
-      text: "The same scenarios from Python, or over plain HTTP where there is no Node runtime to spare.",
+      text: "The same scenarios from Python, or over plain HTTP where there is no Node runtime to spare. One behaviour, three front doors — the TypeScript SDK, a Python client, and a request you can send from a shell — so the scenario stays the part you write once.",
     },
   },
   roadmap: {
@@ -71,6 +71,9 @@ export const en = {
     aria: "Woryx roadmap",
     titleTop: "The hard parts are done.",
     titleBottom: "Here is what is next.",
+    tabDescription: "Description",
+    tabCode: "Code",
+    sketch: "Proposed API — the shape may still change.",
   },
   pricing: {
     eyebrow: "PRICING",

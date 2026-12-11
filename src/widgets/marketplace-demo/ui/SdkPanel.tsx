@@ -1,24 +1,6 @@
+import { highlight } from "@/shared/ui/code-block";
 import { frames } from "../model/workflow";
 import styles from "./demo.module.css";
-
-function CodeLine({ source }: { source: string }) {
-  return source
-    .split(/("[^"]*"|\b(?:await|new|const)\b|\b\w+(?=\())/g)
-    .map((token, index) => {
-      const color = token.startsWith('"')
-        ? styles.literal
-        : /^(await|new|const)$/.test(token)
-          ? styles.keyword
-          : /^\w+$/.test(token)
-            ? styles.method
-            : undefined;
-      return (
-        <span key={index} className={color}>
-          {token}
-        </span>
-      );
-    });
-}
 
 export function SdkPanel({ step }: { step: number }) {
   return (
@@ -53,9 +35,7 @@ export function SdkPanel({ step }: { step: number }) {
                     <span className={styles.lineNumber} aria-hidden="true">
                       {firstLine + i}
                     </span>
-                    <span>
-                      <CodeLine source={line} />
-                    </span>
+                    <span>{highlight(line)}</span>
                   </span>
                 ))}
               </code>
