@@ -90,7 +90,7 @@ function OtpPassthrough({ live }: { live: boolean }) {
       <rect x="14" y="18" width="62" height="94" rx="10" className={styles.panel} />
       <rect x="36" y="24" width="18" height="3" rx="1.5" className={styles.ghost} />
       <rect x="22" y="38" width="46" height="30" rx="7" className={styles.slot} />
-      <text x="28" y="50" className={styles.mono}>woryx</text>
+      <text x="28" y="50" className={styles.mono}>Woryx</text>
       <text x="28" y="62" className={`${styles.mono} ${styles.mint}`} style={{ fontSize: 10 }}>
         {code}
       </text>

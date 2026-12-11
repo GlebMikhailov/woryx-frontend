@@ -2,11 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { stages, statusLabels } from "../model/roadmap";
+import type { Messages } from "@/shared/i18n/messages";
+import { stages } from "../model/roadmap";
 import { scenes } from "./Scenes";
 import styles from "./roadmap.module.css";
 
-export function Roadmap() {
+type RoadmapProps = {
+  copy: Messages["roadmap"];
+  status: Messages["status"];
+  capabilities: Messages["capabilities"];
+};
+
+export function Roadmap({ copy, status, capabilities }: RoadmapProps) {
   const section = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
   const [live, setLive] = useState<Record<string, boolean>>({});
@@ -51,17 +58,18 @@ export function Roadmap() {
       ref={section}
       className={styles.roadmap}
       data-visible={visible}
-      aria-label="Woryx roadmap"
+      aria-label={copy.aria}
     >
-      <div className={styles.eyebrow}>ROADMAP</div>
+      <div className={styles.eyebrow}>{copy.eyebrow}</div>
       <h2>
-        The hard parts are done.
+        {copy.titleTop}
         <br />
-        <em>Here is what is next.</em>
+        <em>{copy.titleBottom}</em>
       </h2>
       <ol className={styles.list}>
         {stages.map((stage, index) => {
           const StageScene = scenes[stage.id];
+          const capability = capabilities[stage.id];
           return (
             <li
               key={stage.id}
@@ -70,13 +78,14 @@ export function Roadmap() {
               data-stage={stage.id}
               style={{ "--i": index } as CSSProperties}
             >
-              <span className={styles.status}>{statusLabels[stage.status]}</span>
+              <span className={styles.status}>{status[stage.status]}</span>
               <span className={styles.body}>
-                <span className={styles.title}>{stage.title}</span>
-                <span className={styles.text}>{stage.text}</span>
+                <span className={styles.title}>{capability.title}</span>
+                <span className={styles.text}>{capability.text}</span>
               </span>
               {StageScene ? (
-                <span className={styles.figure}>
+                /* The scene artwork is untranslated English, so it stays LTR. */
+                <span className={styles.figure} dir="ltr">
                   <StageScene live={Boolean(live[stage.id])} />
                 </span>
               ) : null}

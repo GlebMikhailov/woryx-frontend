@@ -1,17 +1,32 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { authPath } from "@/shared/config/routes";
+import { authPath, siteNav } from "@/shared/config/routes";
+import { isLocale, type Locale } from "@/shared/i18n/locales";
+import type { Messages } from "@/shared/i18n/messages";
 import { GlitchAction } from "@/shared/ui/glitch-action";
+import { LocaleSwitcher } from "./LocaleSwitcher";
 import styles from "./header.module.css";
 
-const sections = [
-  { id: "example", label: "Example" },
-  { id: "roadmap", label: "Roadmap" },
-];
+type SiteHeaderProps = {
+  locale: Locale;
+  copy: Messages["header"];
+  /* Only the landing exists in six languages, so only it gets the switcher. */
+  localized?: boolean;
+};
 
-export function SiteHeader() {
+export function SiteHeader({
+  locale,
+  copy,
+  localized = false,
+}: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname() ?? "/";
+  const segment = pathname.split("/")[1] ?? "";
+  /* On any landing the brand scrolls up; on the utility pages it goes home. */
+  const brandHref = pathname === "/" || isLocale(segment) ? "#top" : "/";
 
   useEffect(() => {
     function onScroll() {
@@ -25,23 +40,29 @@ export function SiteHeader() {
   return (
     <header className={styles.header} data-scrolled={scrolled}>
       <div className={styles.bar}>
-        <a className={styles.brand} href="#top">
-          <img src="/icons/woryx-iris.svg" alt="" width="30" height="30" />
-          woryx
+        <a className={styles.brand} href={brandHref}>
+          <img src="/icons/woryx-iris.svg" alt="" width="22" height="22" />
+          <span className={styles.wordmark}>Woryx</span>
         </a>
-        <nav className={styles.nav} aria-label="Page sections">
-          {sections.map((section) => (
-            <a
-              key={section.id}
+        <nav className={styles.nav} aria-label={copy.navLabel}>
+          {siteNav.map((page) => (
+            <Link
+              key={page.href}
               className={styles.link}
-              href={`#${section.id}`}
+              href={page.href}
+              aria-current={pathname === page.href ? "page" : undefined}
             >
-              {section.label}
-            </a>
+              {copy[page.key]}
+            </Link>
           ))}
         </nav>
         <div className={styles.actions}>
-          <GlitchAction href={authPath}>Log in</GlitchAction>
+          {localized ? (
+            <LocaleSwitcher locale={locale} label={copy.language} />
+          ) : null}
+          <GlitchAction href={authPath} size="sm">
+            {copy.login}
+          </GlitchAction>
         </div>
       </div>
     </header>

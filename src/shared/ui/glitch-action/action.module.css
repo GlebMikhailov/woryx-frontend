@@ -34,6 +34,24 @@ a.action:hover {
   border-color: rgba(255, 112, 187, 0.68);
   color: #fff;
 }
+.action.sm {
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.action.lg {
+  gap: 14px;
+  padding: 17px 26px;
+  border-radius: 11px;
+  font-size: 16px;
+}
+.action.sm > .icon {
+  font-size: 16px;
+}
+.action.lg > .icon {
+  font-size: 22px;
+}
 .icon {
   display: inline-block;
   font: 20px/1 Arial;

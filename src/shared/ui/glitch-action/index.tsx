@@ -1,8 +1,19 @@
 import styles from "./action.module.css";
 
-type ActionProps = { children: string; href?: string; icon?: string };
+type ActionProps = {
+  children: string;
+  href?: string;
+  icon?: string;
+  size?: "sm" | "lg";
+};
 
-export function GlitchAction({ children, href, icon = "↗" }: ActionProps) {
+export function GlitchAction({
+  children,
+  href,
+  icon = "↗",
+  size,
+}: ActionProps) {
+  const className = size ? `${styles.action} ${styles[size]}` : styles.action;
   const content = (
     <>
       <span>{children}</span>
@@ -12,11 +23,11 @@ export function GlitchAction({ children, href, icon = "↗" }: ActionProps) {
     </>
   );
   return href ? (
-    <a href={href} className={styles.action}>
+    <a href={href} className={className}>
       {content}
     </a>
   ) : (
-    <button type="submit" className={styles.action}>
+    <button type="submit" className={className}>
       {content}
     </button>
   );

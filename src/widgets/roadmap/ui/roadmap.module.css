@@ -62,7 +62,8 @@
 .item::before {
   content: "";
   position: absolute;
-  inset: 0 auto 0 0;
+  inset-block: 0;
+  inset-inline-start: 0;
   width: 2px;
   background: var(--pink);
   transform: scaleY(0);
@@ -104,7 +105,7 @@
   display: inline-block;
   width: 6px;
   height: 11px;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   vertical-align: -1px;
   background: var(--pink);
   animation: caret 1.1s steps(1) infinite;
@@ -154,4 +155,9 @@
   [data-status="building"] .status::after {
     animation: none;
   }
+}
+/* Letter-spacing disconnects Arabic script. */
+:global(html[lang="ar"]) .eyebrow,
+:global(html[lang="ar"]) .status {
+  letter-spacing: 0;
 }

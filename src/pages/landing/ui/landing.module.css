@@ -1,5 +1,4 @@
 .shell {
-  --gutter: clamp(20px, 5vw, 88px);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -12,13 +11,38 @@
 }
 .footer {
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
   margin-inline: var(--gutter);
+}
+.footerNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.footerNav a {
+  color: #9e919e;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+.footerNav a:hover {
+  color: var(--pink);
+  border-color: rgba(255, 112, 187, 0.4);
+}
+.footerNav a:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
 }
 .target {
   width: 100%;
   scroll-margin-top: var(--header-h);
 }
 .pitch {
+  position: relative;
+  isolation: isolate;
   display: grid;
   justify-items: center;
   align-content: center;
@@ -26,6 +50,52 @@
   min-height: 100svh;
   padding: calc(var(--header-h) + clamp(28px, 4vw, 64px)) var(--gutter)
     clamp(36px, 5vw, 80px);
+}
+.pitch > * {
+  position: relative;
+  z-index: 1;
+}
+.pitch::before,
+.pitch::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+/* Dot field with a hole where the headline sits, so the text keeps a clean backdrop. */
+.pitch::before {
+  inset: 0;
+  background-image: radial-gradient(
+    circle at center,
+    rgba(255, 145, 200, 0.46) 1.25px,
+    transparent 1.5px
+  );
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 62% at 50% 44%,
+    transparent 34%,
+    #000 62%,
+    #000 84%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 62% at 50% 44%,
+    transparent 34%,
+    #000 62%,
+    #000 84%,
+    transparent 100%
+  );
+}
+/* Ghosted brand mark behind the title. */
+.pitch::after {
+  left: 50%;
+  top: 46%;
+  width: min(760px, 84vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: url("/icons/woryx-iris.svg") center / contain no-repeat;
+  filter: blur(1px);
+  opacity: 0.075;
 }
 .eyebrow {
   font-family: var(--mono);
@@ -43,14 +113,7 @@
 }
 .eyebrow span + span::before {
   content: "·";
-  margin-right: 10px;
-}
-.eyebrow::before {
-  content: "";
-  flex: none;
-  width: 7px;
-  height: 7px;
-  background: var(--pink);
+  margin-inline-end: 10px;
 }
 .pitch h1 {
   font-size: clamp(38px, 7.3vw, 120px);
@@ -79,9 +142,9 @@
 }
 .request {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
   align-items: start;
-  gap: clamp(24px, 4vw, 56px);
+  gap: clamp(28px, 4.4vw, 64px);
   margin-inline: var(--gutter);
   padding: clamp(40px, 6vw, 96px) 0 clamp(40px, 6vw, 88px);
   border-top: 1px solid var(--line);
@@ -107,7 +170,8 @@
   font-size: clamp(15px, 1.1vw, 17px);
   line-height: 1.55;
 }
-@media (max-width: 1250px) {
+/* Two columns only where the copy keeps ≥653px, the width the h2's first line needs. */
+@media (max-width: 1499px) {
   .request {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -116,4 +180,12 @@
   .pitch {
     padding-block: calc(var(--header-h) + 20px) 48px;
   }
+}
+/* Letter-spacing disconnects Arabic script, so the label tracking goes. */
+:global(html[lang="ar"]) .eyebrow {
+  letter-spacing: 0;
+}
+/* Mirror the hero glow so the light source stays on the same visual side. */
+:global(html[dir="rtl"]) .shell {
+  background: radial-gradient(ellipse at 18% 50%, #26132277, transparent 54%);
 }

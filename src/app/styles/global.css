@@ -3,21 +3,32 @@
   --pink: #ff70bb;
   --mint: #00cdab;
   --line: #39303a;
+  --gutter: clamp(20px, 5vw, 88px);
   /* --font-sans/--font-mono come from next/font on <html>. */
   --sans: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
   --mono: var(--font-mono), ui-monospace, "SFMono-Regular", Consolas, monospace;
   --header-inset: 14px;
-  --header-bar: 64px;
-  --header-bar-scrolled: 56px;
+  --header-bar: 52px;
   /* Reserved height the page content must clear: gap above the pane + the pane. */
   --header-h: calc(var(--header-inset) + var(--header-bar));
 }
 @media (max-width: 700px) {
   :root {
     --header-inset: 10px;
-    --header-bar: 56px;
-    --header-bar-scrolled: 50px;
+    --header-bar: 46px;
   }
+}
+/* Inter and JetBrains Mono ship no CJK or Arabic glyphs: the webfonts still
+   serve Latin letters and digits, these chains supply the rest per glyph. */
+:root[lang="zh"] {
+  --sans: var(--font-sans), "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  --mono: var(--font-mono), "PingFang SC", "Microsoft YaHei", ui-monospace,
+    monospace;
+}
+:root[lang="ar"] {
+  --sans: var(--font-sans), "Geeza Pro", "Noto Sans Arabic", Tahoma, sans-serif;
+  --mono: var(--font-mono), "Geeza Pro", "Noto Sans Arabic", Tahoma, monospace;
 }
 * {
   box-sizing: border-box;

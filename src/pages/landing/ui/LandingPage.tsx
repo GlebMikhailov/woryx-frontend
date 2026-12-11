@@ -1,64 +1,81 @@
+import Link from "next/link";
+import { DemoRequestForm } from "@/features/demo-request";
+import { siteNav } from "@/shared/config/routes";
+import { DEFAULT_LOCALE, type Locale } from "@/shared/i18n/locales";
+import { getMessages } from "@/shared/i18n/messages";
+import { GlitchAction } from "@/shared/ui/glitch-action";
 import { MarketplaceDemo } from "@/widgets/marketplace-demo";
+import { Pricing } from "@/widgets/pricing";
 import { Roadmap } from "@/widgets/roadmap";
 import { SiteHeader } from "@/widgets/site-header";
-import { DemoRequestForm } from "@/features/demo-request";
-import { GlitchAction } from "@/shared/ui/glitch-action";
 import styles from "./landing.module.css";
 
-const shipped = ["HEADLESS CHROME", "OTP PASSTHROUGH", "SESSION TRACES"];
+export function LandingPage({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
+  const m = getMessages(locale);
 
-export function LandingPage() {
   return (
     <div className={styles.shell}>
-      <SiteHeader />
+      <SiteHeader locale={locale} copy={m.header} localized />
       <main>
         <section id="top" className={styles.pitch}>
           <div className={styles.eyebrow}>
-            {shipped.map((item) => (
+            {m.hero.ticker.map((item) => (
               <span key={item}>{item}</span>
             ))}
           </div>
           <h1>
-            Browser automation
+            {m.hero.titleTop}
             <br />
-            <em>that finishes the job.</em>
+            <em>{m.hero.titleBottom}</em>
           </h1>
-          <p>
-            Runs that used to stall at the sign-in step complete on their own —
-            and when one fails, you replay the trace instead of guessing what
-            the page did.
-          </p>
+          <p>{m.hero.sub}</p>
           <GlitchAction href="#request-demo" icon="↓">
-            Request a demo
+            {m.hero.cta}
           </GlitchAction>
         </section>
-        <div id="example" className={styles.target}>
+        {/* The demo scene is untranslated English artwork: keep it LTR in every locale. */}
+        <div id="example" className={styles.target} dir="ltr">
           <MarketplaceDemo />
         </div>
         <div id="roadmap" className={styles.target}>
-          <Roadmap />
+          <Roadmap
+            copy={m.roadmap}
+            status={m.status}
+            capabilities={m.capabilities}
+          />
+        </div>
+        <div id="pricing" className={styles.target}>
+          <Pricing
+            copy={m.pricing}
+            status={m.status}
+            capabilities={m.capabilities}
+          />
         </div>
         <div id="request-demo" className={styles.target}>
           <section className={styles.request}>
             <div>
-              <div className={styles.eyebrow}>REQUEST A DEMO</div>
+              <div className={styles.eyebrow}>{m.request.eyebrow}</div>
               <h2>
-                Bring your own scenario.
+                {m.request.titleTop}
                 <br />
-                <em>We will run it end to end.</em>
+                <em>{m.request.titleBottom}</em>
               </h2>
-              <p>
-                Tell us what you automate and we will walk through it with you —
-                sign-in, catalog, export, and the parts that usually break.
-              </p>
+              <p>{m.request.lede}</p>
             </div>
-            <DemoRequestForm />
+            <DemoRequestForm copy={m.form} />
           </section>
         </div>
       </main>
       <footer className={styles.footer}>
-        <span>© woryx</span>
-        <span>Headless Chrome, driven from code</span>
+        <span>© Woryx</span>
+        <nav className={styles.footerNav} aria-label={m.header.navLabel}>
+          {siteNav.map((page) => (
+            <Link key={page.href} href={page.href}>
+              {m.header[page.key]}
+            </Link>
+          ))}
+        </nav>
+        <span>{m.footer.tagline}</span>
       </footer>
     </div>
   );

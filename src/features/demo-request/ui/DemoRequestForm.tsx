@@ -1,20 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import type { Messages } from "@/shared/i18n/messages";
 import { GlitchAction } from "@/shared/ui/glitch-action";
 import styles from "./form.module.css";
 
-export function DemoRequestForm() {
+export function DemoRequestForm({ copy }: { copy: Messages["form"] }) {
   const [sent, setSent] = useState(false);
 
   if (sent) {
     return (
       <div className={styles.done} role="status">
-        <strong>Thanks — we will be in touch about your demo.</strong>
-        <span>
-          Meanwhile the Example above walks the same flow end to end: sign-in
-          with a one-time code, catalog search, CSV export.
-        </span>
+        <strong>{copy.doneTitle}</strong>
+        <span>{copy.doneText}</span>
       </div>
     );
   }
@@ -31,39 +29,35 @@ export function DemoRequestForm() {
     >
       <div className={styles.row}>
         <label className={styles.field}>
-          <span className={styles.label}>Work email</span>
+          <span className={styles.label}>{copy.email}</span>
           <input
             type="email"
             name="email"
             autoComplete="email"
             required
-            placeholder="you@company.com"
+            placeholder={copy.emailPlaceholder}
           />
         </label>
         <label className={styles.field}>
-          <span className={styles.label}>Company</span>
+          <span className={styles.label}>{copy.company}</span>
           <input
             type="text"
             name="company"
             autoComplete="organization"
             required
-            placeholder="Where you work"
+            placeholder={copy.companyPlaceholder}
           />
         </label>
       </div>
       <label className={styles.field}>
-        <span className={styles.label}>What do you want to automate?</span>
-        <textarea
-          name="task"
-          rows={3}
-          placeholder="Sign-in flows, catalog exports, price monitoring…"
-        />
+        <span className={styles.label}>{copy.task}</span>
+        <textarea name="task" rows={5} placeholder={copy.taskPlaceholder} />
       </label>
       <label className={styles.consent}>
         <input type="checkbox" name="consent" required />
-        <span>I agree to woryx contacting me about this request.</span>
+        <span>{copy.consent}</span>
       </label>
-      <GlitchAction>Request a demo</GlitchAction>
+      <GlitchAction size="lg">{copy.submit}</GlitchAction>
     </form>
   );
 }
