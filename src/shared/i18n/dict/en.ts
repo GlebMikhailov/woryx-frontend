@@ -21,7 +21,7 @@ export const en = {
     ticker: ["HEADLESS CHROME", "OTP PASSTHROUGH", "SESSION TRACES"],
     titleTop: "Browser automation",
     titleBottom: "that finishes the job.",
-    sub: "Runs that used to stall at the sign-in step complete on their own — and when one fails, you replay the trace instead of guessing what the page did.",
+    sub: "Anti-detect by default: bot protection is no longer a problem.",
     cta: "Request a demo",
   },
   footer: {

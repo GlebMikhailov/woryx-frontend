@@ -18,7 +18,7 @@ export const es: Messages = {
     ticker: ["CHROME HEADLESS", "OTP INTEGRADO", "TRAZAS DE SESIÓN"],
     titleTop: "Automatización de navegadores",
     titleBottom: "que completa el trabajo.",
-    sub: "Las ejecuciones que antes se atascaban en el paso de inicio de sesión se completan solas — y cuando una falla, se reproduce la traza en lugar de adivinar qué hizo la página.",
+    sub: "Antidetección por defecto: la protección anti-bot ya no es un problema.",
     cta: "Solicitar una demo",
   },
   footer: {

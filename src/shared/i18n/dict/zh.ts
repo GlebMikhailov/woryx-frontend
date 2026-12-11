@@ -18,7 +18,7 @@ export const zh: Messages = {
     ticker: ["无头 CHROME", "OTP 透传", "会话 TRACE"],
     titleTop: "浏览器自动化",
     titleBottom: "把活干完。",
-    sub: "过去卡在登录环节的脚本，现在能自己跑完——失败时回放 trace 即可，不必猜页面做了什么。",
+    sub: "默认反检测：机器人防护不再是问题。",
     cta: "申请演示",
   },
   footer: {

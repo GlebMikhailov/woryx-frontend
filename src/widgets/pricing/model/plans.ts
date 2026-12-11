@@ -34,7 +34,7 @@ export const plans: Plan[] = [
     name: "Pro",
     price: null,
     features: [
-      { id: "challenges", status: "building" },
+      { id: "challenges" },
       { id: "proxies", status: "next" },
     ],
   },

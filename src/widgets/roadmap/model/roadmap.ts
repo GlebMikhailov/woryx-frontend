@@ -13,7 +13,7 @@ export const stages: Stage[] = [
   { id: "otp", status: "shipped" },
   { id: "profiles", status: "shipped" },
   { id: "traces", status: "shipped" },
-  { id: "challenges", status: "building" },
+  { id: "challenges", status: "shipped" },
   { id: "proxies", status: "next" },
   { id: "concurrency", status: "next" },
   { id: "api", status: "next" },

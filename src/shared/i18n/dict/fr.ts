@@ -18,7 +18,7 @@ export const fr: Messages = {
     ticker: ["CHROME SANS FENÊTRE", "PASSAGE OTP", "TRACES DE SESSION"],
     titleTop: "L'automatisation de navigateur",
     titleBottom: "qui va jusqu'au bout.",
-    sub: "Les exécutions qui bloquaient à l'étape de connexion aboutissent d'elles-mêmes — et quand l'une échoue, vous rejouez la trace au lieu de deviner ce que la page a fait.",
+    sub: "Antidétection par défaut : la protection anti-bot n'est plus un problème.",
     cta: "Demander une démo",
   },
   footer: {
