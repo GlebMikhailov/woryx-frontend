@@ -53,8 +53,14 @@ a.action:hover {
   font-size: 22px;
 }
 .icon {
-  display: inline-block;
-  font: 20px/1 Arial;
+  display: inline-flex;
+  font-size: 20px;
+  line-height: 1;
+}
+.icon > svg {
+  display: block;
+  width: 1em;
+  height: 1em;
 }
 button.action {
   background: #291b25;

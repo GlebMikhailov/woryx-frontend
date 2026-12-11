@@ -4,6 +4,7 @@ import { siteNav } from "@/shared/config/routes";
 import { DEFAULT_LOCALE, type Locale } from "@/shared/i18n/locales";
 import { getMessages } from "@/shared/i18n/messages";
 import { GlitchAction } from "@/shared/ui/glitch-action";
+import ArrowDownMd from "@/shared/ui/icons/Arrow/Arrow_Down_MD.svg";
 import { MarketplaceDemo } from "@/widgets/marketplace-demo";
 import { Pricing } from "@/widgets/pricing";
 import { Roadmap } from "@/widgets/roadmap";
@@ -29,7 +30,7 @@ export function LandingPage({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
             <em>{m.hero.titleBottom}</em>
           </h1>
           <p>{m.hero.sub}</p>
-          <GlitchAction href="#request-demo" icon="↓">
+          <GlitchAction href="#request-demo" icon={ArrowDownMd}>
             {m.hero.cta}
           </GlitchAction>
         </section>

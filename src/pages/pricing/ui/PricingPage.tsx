@@ -2,6 +2,7 @@ import { InnerPage } from "@/pages/inner";
 import { DEFAULT_LOCALE } from "@/shared/i18n/locales";
 import { getMessages } from "@/shared/i18n/messages";
 import { GlitchAction } from "@/shared/ui/glitch-action";
+import ArrowDownMd from "@/shared/ui/icons/Arrow/Arrow_Down_MD.svg";
 import { Pricing } from "@/widgets/pricing";
 import styles from "./pricing.module.css";
 
@@ -18,7 +19,7 @@ export function PricingPage() {
       />
       <div className={styles.cta}>
         <p>Want to see it on your own scenario?</p>
-        <GlitchAction href="/#request-demo" icon="↓">
+        <GlitchAction href="/#request-demo" icon={ArrowDownMd}>
           Request a demo
         </GlitchAction>
       </div>

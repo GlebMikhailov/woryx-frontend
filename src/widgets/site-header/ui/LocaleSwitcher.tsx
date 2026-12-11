@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { LOCALES, localeMeta, localePath, type Locale } from "@/shared/i18n/locales";
+import ChevronDown from "@/shared/ui/icons/Arrow/Chevron_Down.svg";
 import styles from "./switcher.module.css";
 
 type LocaleSwitcherProps = { locale: Locale; label: string };
@@ -38,9 +39,7 @@ export function LocaleSwitcher({ locale, label }: LocaleSwitcherProps) {
         onClick={() => setOpen((value) => !value)}
       >
         <span className={styles.code}>{locale}</span>
-        <svg className={styles.chevron} viewBox="0 0 8 5" aria-hidden="true">
-          <path d="M0 0h8L4 5z" fill="currentColor" />
-        </svg>
+        <ChevronDown className={styles.chevron} aria-hidden="true" />
       </button>
       {open ? (
         <ul className={styles.menu}>
