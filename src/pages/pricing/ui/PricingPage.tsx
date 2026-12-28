@@ -12,11 +12,7 @@ const m = getMessages(DEFAULT_LOCALE);
 export function PricingPage() {
   return (
     <InnerPage>
-      <Pricing
-        copy={m.pricing}
-        status={m.status}
-        capabilities={m.capabilities}
-      />
+      <Pricing copy={m.pricing} />
       <div className={styles.cta}>
         <p>Want to see it on your own scenario?</p>
         <GlitchAction href="/#request-demo" icon={ArrowDownMd}>

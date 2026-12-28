@@ -1,44 +1,4 @@
-.block {
-  border: 1px solid #332831;
-  border-radius: 8px;
-  background: #171319;
-  overflow: hidden;
-}
-.bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  padding: 8px 12px;
-  border-bottom: 1px solid #332831;
-  color: #8b7d8a;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
-}
-.lang {
-  color: #e7afcd;
-}
-.caption {
-  letter-spacing: 0;
-  text-transform: none;
-}
-.pre {
-  margin: 0;
-  padding: 11px 13px;
-  font: 12.5px/1.7 var(--mono);
-  color: #dfd6df;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.pre code {
-  font: inherit;
-}
-.line {
-  display: block;
-  min-height: 1.7em;
-}
+/* Token colours for `highlight`; the demo panel renders them in its own layout. */
 .comment {
   color: #8b7d8a;
   font-style: italic;

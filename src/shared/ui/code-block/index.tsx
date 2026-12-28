@@ -32,31 +32,3 @@ export function highlight(source: string): ReactNode[] {
   if (cursor < source.length) nodes.push(source.slice(cursor));
   return nodes;
 }
-
-export function CodeBlock({
-  lang,
-  lines,
-  caption,
-}: {
-  lang: string;
-  lines: string[];
-  caption?: string;
-}) {
-  return (
-    <div className={styles.block}>
-      <div className={styles.bar}>
-        <span className={styles.lang}>{lang}</span>
-        {caption ? <span className={styles.caption}>{caption}</span> : null}
-      </div>
-      <pre className={styles.pre} dir="ltr">
-        <code>
-          {lines.map((line, index) => (
-            <span className={styles.line} key={index}>
-              {line ? highlight(line) : " "}
-            </span>
-          ))}
-        </code>
-      </pre>
-    </div>
-  );
-}

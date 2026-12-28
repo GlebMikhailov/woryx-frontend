@@ -1,0 +1,54 @@
+.card {
+  width: min(420px, 100% - 2 * var(--gutter));
+  margin: 4vh auto;
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--line);
+  background: linear-gradient(140deg, #261c27, #151116);
+  border-radius: 18px;
+}
+.card span {
+  color: var(--mint);
+  font: 12px var(--mono);
+  letter-spacing: 2px;
+}
+.card h1,
+.card p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.card h1 {
+  letter-spacing: -0.05em;
+}
+.card p {
+  color: #cebecb;
+  line-height: 1.5;
+}
+.card label {
+  display: grid;
+  gap: 8px;
+}
+.card input,
+.card button,
+.card a {
+  font: inherit;
+  color: inherit;
+  border-radius: 9px;
+  border: 1px solid #62505d;
+  background: #100e12;
+  padding: 12px;
+  min-width: 0;
+}
+.card button,
+.card a {
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  background: #ff70bb20;
+  color: #ffd2e8;
+}
+.card button:hover,
+.card a:hover {
+  border-color: var(--pink);
+}

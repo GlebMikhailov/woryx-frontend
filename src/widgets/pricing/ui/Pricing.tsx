@@ -8,11 +8,9 @@ import styles from "./pricing.module.css";
 
 type PricingProps = {
   copy: Messages["pricing"];
-  status: Messages["status"];
-  capabilities: Messages["capabilities"];
 };
 
-export function Pricing({ copy, status, capabilities }: PricingProps) {
+export function Pricing({ copy }: PricingProps) {
   const section = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -44,7 +42,6 @@ export function Pricing({ copy, status, capabilities }: PricingProps) {
         <br />
         <em>{copy.titleBottom}</em>
       </h2>
-      <p className={styles.lede}>{copy.lede}</p>
       <ul className={styles.grid}>
         {plans.map((plan, index) => (
           <li
@@ -54,28 +51,27 @@ export function Pricing({ copy, status, capabilities }: PricingProps) {
             style={{ "--i": index } as CSSProperties}
           >
             <span className={styles.name}>{plan.name}</span>
-            <span className={styles.price}>{plan.price ?? copy.priceTba}</span>
+            <span className={styles.price}>
+              {plan.price ?? copy.priceCustom}
+            </span>
             <span className={styles.tagline}>{copy.plans[plan.id].tagline}</span>
             <ul className={styles.features}>
-              {plan.id !== "free" ? (
-                <li className={styles.inherits}>
-                  {copy.plans[plan.id].inherits}
-                </li>
-              ) : null}
-              {plan.features.map((feature) => (
-                <li key={feature.id} className={styles.feature}>
-                  <span>{capabilities[feature.id].title}</span>
-                  {feature.status ? (
-                    <span
-                      className={styles.status}
-                      data-status={feature.status}
-                    >
-                      {status[feature.status]}
-                    </span>
-                  ) : null}
+              {copy.plans[plan.id].features.map((feature) => (
+                <li key={feature} className={styles.feature}>
+                  {feature}
                 </li>
               ))}
             </ul>
+            {plan.id === "enterprise" && (
+              <details className={styles.options}>
+                <summary>{copy.plans.enterprise.optionsLabel}</summary>
+                <ul>
+                  {copy.plans.enterprise.options.map((option) => (
+                    <li key={option}>{option}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </li>
         ))}
       </ul>

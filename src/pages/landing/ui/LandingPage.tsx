@@ -30,7 +30,7 @@ export function LandingPage({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
             <em>{m.hero.titleBottom}</em>
           </h1>
           <p>{m.hero.sub}</p>
-          <GlitchAction href="#request-demo" icon={ArrowDownMd}>
+          <GlitchAction href="#example" icon={ArrowDownMd}>
             {m.hero.cta}
           </GlitchAction>
         </section>
@@ -46,11 +46,7 @@ export function LandingPage({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
           />
         </div>
         <div id="pricing" className={styles.target}>
-          <Pricing
-            copy={m.pricing}
-            status={m.status}
-            capabilities={m.capabilities}
-          />
+          <Pricing copy={m.pricing} />
         </div>
         <div id="request-demo" className={styles.target}>
           <section className={styles.request}>

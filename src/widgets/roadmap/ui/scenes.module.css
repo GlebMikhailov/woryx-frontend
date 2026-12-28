@@ -45,6 +45,16 @@
 .dim {
   fill: #bca8b7;
 }
+/* The machine you no longer rent: dimmed, then struck through. */
+.struck {
+  opacity: 0.5;
+}
+.strike {
+  fill: none;
+  stroke: #8a7385;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
 .strokePink {
   fill: none;
   stroke: #ff70bb;
@@ -85,13 +95,6 @@
 .dash {
   stroke-dasharray: 4 4;
   animation: dash 1.6s linear infinite;
-}
-.dashDissolve {
-  stroke-dasharray: 5 5;
-  animation:
-    dash 1.6s linear infinite,
-    dissolve var(--dur, 7s) ease-in-out infinite;
-  animation-delay: var(--d, 0s);
 }
 .spin {
   transform-box: fill-box;

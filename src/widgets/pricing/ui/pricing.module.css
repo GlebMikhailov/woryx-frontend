@@ -1,4 +1,5 @@
 .pricing {
+  text-align: center;
   margin-inline: var(--gutter);
   padding: clamp(40px, 6vw, 96px) 0 clamp(40px, 6vw, 88px);
   border-top: 1px solid var(--line);
@@ -14,22 +15,15 @@
   line-height: 1.02;
   letter-spacing: -0.05em;
   font-weight: 620;
-  margin: 22px 0 18px;
+  margin: 22px 0 clamp(26px, 3vw, 42px);
 }
 .pricing h2 em {
   font-style: normal;
   color: var(--pink);
 }
-.lede {
-  max-width: 62ch;
-  margin: 0 0 clamp(26px, 3vw, 42px);
-  color: #b9afb9;
-  font-size: clamp(15px, 1.1vw, 17px);
-  line-height: 1.55;
-}
 .grid {
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -60,15 +54,6 @@
 .plan[data-plan="pro"] {
   border-color: rgba(255, 112, 187, 0.42);
 }
-/* Accent bar instead of a "most popular" badge: which tier sells is his fact. */
-.plan[data-plan="pro"]::before {
-  content: "";
-  position: absolute;
-  inset: -1px -1px auto;
-  height: 2px;
-  border-radius: 16px 16px 0 0;
-  background: linear-gradient(90deg, var(--pink), var(--mint));
-}
 .name {
   font-family: var(--mono);
   font-size: 12px;
@@ -94,39 +79,46 @@
   display: grid;
   gap: 11px;
 }
-.inherits {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: #9e919e;
-}
 .feature {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
   font-size: 14.5px;
   line-height: 1.45;
 }
-.status {
-  flex: none;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
+.options {
+  font-size: 14.5px;
+  line-height: 1.45;
 }
-.status[data-status="building"] {
-  color: var(--pink);
+.options summary {
+  cursor: pointer;
+  color: var(--mint);
 }
-.status[data-status="next"] {
-  color: #9e919e;
+.options summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.options summary:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 4px;
+}
+.options ul {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  padding: 14px 0 0;
+  margin: 12px 0 0;
+  border-top: 1px solid var(--line);
+  color: #d9cbd6;
+}
+.grid:has(.options[open]) {
+  align-items: start;
+}
+@media (min-width: 1100px) {
+  .tagline {
+    min-height: 3.1em;
+  }
 }
 @media (max-width: 1099px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .plan {
     max-width: 520px;
   }
 }
@@ -139,8 +131,6 @@
 }
 /* Letter-spacing disconnects Arabic script. */
 :global(html[lang="ar"]) .eyebrow,
-:global(html[lang="ar"]) .name,
-:global(html[lang="ar"]) .inherits,
-:global(html[lang="ar"]) .status {
+:global(html[lang="ar"]) .name {
   letter-spacing: 0;
 }

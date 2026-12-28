@@ -5,7 +5,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "community:up": "sh scripts/community-up.sh",
+    "community:down": "docker compose down",
+    "community:logs": "docker compose logs -f forum",
+    "community:admin": "sh discourse/admin.sh",
+    "community:theme": "sh discourse/apply.sh"
   },
   "dependencies": {
     "next": "14.2.35",

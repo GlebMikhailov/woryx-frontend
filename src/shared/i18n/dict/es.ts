@@ -2,9 +2,9 @@ import type { Messages } from "./en";
 
 export const es: Messages = {
   meta: {
-    title: "Woryx — Automatización de navegadores que completa el trabajo",
+    title: "Woryx — Automatización web para agentes de IA y scripts",
     description:
-      "Un Chrome headless controlado desde código: los códigos de un solo uso llegan al escenario en ejecución, los perfiles de huella digital sobreviven al traslado a otro host y cada sesión deja una traza reproducible.",
+      "Con Woryx y TypeScript, tus agentes de IA pueden rellenar formularios y cotejar datos entre sistemas sin acceso a sus API. Revisa cada sesión.",
   },
   header: {
     navLabel: "Sitio",
@@ -15,14 +15,14 @@ export const es: Messages = {
     language: "Idioma",
   },
   hero: {
-    ticker: ["CHROME HEADLESS", "OTP INTEGRADO", "TRAZAS DE SESIÓN"],
-    titleTop: "Automatización de navegadores",
-    titleBottom: "que completa el trabajo.",
-    sub: "Antidetección por defecto: la protección anti-bot ya no es un problema.",
-    cta: "Solicitar una demo",
+    ticker: ["HEADLESS CHROME", "TYPESCRIPT", "REPRODUCCIÓN"],
+    titleTop: "Dale un navegador a tu agente de IA.",
+    titleBottom: "Revisa cada paso.",
+    sub: "Automatiza tareas en aplicaciones web incluso sin acceso a sus API. Tu agente puede rellenar formularios y cotejar datos entre sistemas. Reproduce la sesión para revisar sus acciones.",
+    cta: "Ver el ejemplo",
   },
   footer: {
-    tagline: "Chrome headless, controlado desde código",
+    tagline: "Automatización web para agentes de IA y scripts",
   },
   status: {
     shipped: "Disponible",
@@ -31,79 +31,97 @@ export const es: Messages = {
   },
   capabilities: {
     "headless-chrome": {
-      title: "Chrome sin la ventana",
-      text: "Mismo pipeline de renderizado, mismo DOM que el navegador real — simplemente no hay nada en pantalla. Sin servidor de visualización, sin framebuffer virtual, sin sesión de escritorio que mantener viva entre ejecuciones. Un escenario cabe en el contenedor más barato que puedas alquilar, y desplegarlo es arrancar un proceso en lugar de una máquina con un monitor atornillado.",
+      title: "Chrome en un contenedor",
+      text: "Ejecuta Chrome en un servidor con el DOM habitual, sin configurar un escritorio ni una pantalla virtual.",
     },
     otp: {
-      title: "Recepción de OTP y SMS",
-      text: "El código llega al escenario en ejecución, así que el inicio de sesión se completa sin que nadie mire. Nada consulta un buzón aparte, nada espera a que una persona lea seis dígitos de un teléfono: la sesión pide el código, lo obtiene y sigue a la página siguiente.",
+      title: "Códigos de un solo uso",
+      text: "Woryx entrega el código al flujo en ejecución para que pueda iniciar sesión sin intervención manual.",
     },
     profiles: {
-      title: "Perfiles de huella digital portables",
-      text: "Plataforma, zona horaria y canvas se fijan al perfil, no a la máquina — muévelo a otro host y nada cambia. La misma identidad conserva su historial entre un portátil, un runner de CI y un servidor alquilado, de modo que una ejecución reprogramada no llegue pareciendo un dispositivo que nadie ha visto nunca.",
+      title: "Perfiles portátiles",
+      text: "Pasa del portátil al servidor sin perder la configuración de plataforma, zona horaria y canvas del perfil.",
     },
     traces: {
-      title: "Trazas de sesión",
-      text: "Cada ejecución escribe una traza JSONL, así que una sesión rota se reproduce en lugar de discutirse. Una línea por evento, cada una con su propio sello de tiempo: qué se leyó, qué se pulsó, cómo se veía la página en ese momento. Adjunta el archivo a un ticket y el fallo es reproducible sin una grabación de pantalla.",
+      title: "Reproducción de sesiones",
+      text: "¿Tu agente eligió otro producto? Reproduce la sesión para ver la página en el momento del clic. La traza JSONL incluye la hora de cada evento.",
     },
     challenges: {
-      title: "Gestión de desafíos anti-bot",
-      text: "Los desafíos gestionados y los intersticiales se reconocen y se superan — no se esperan con un sleep y una esperanza. El escenario nunca se ramifica ante la aparición de un desafío; la ejecución simplemente continúa al otro lado, y la traza registra cuál superó.",
+      title: "Verificaciones del sitio",
+      text: "Woryx detecta las páginas de verificación y las registra en la traza para que sepas cuándo apareció cada control.",
     },
     proxies: {
-      title: "Pools de proxies y rotación",
-      text: "Egreso por sesión, con la política de rotación declarada junto al escenario que la necesita. Un pool se nombra una vez y se reutiliza en todas partes, de modo que cien sesiones no salgan por accidente a través de una única dirección de salida — y uno quemado cae de la rotación sin un redespliegue.",
+      title: "Grupos de proxies y rotación",
+      text: "Asigna un grupo de proxies a cada sesión y define las reglas de rotación en tu código.",
     },
     concurrency: {
       title: "Sesiones paralelas",
-      text: "Un flujo de trabajo, muchos navegadores a la vez, con un límite de concurrencia y reintentos que gestionan los fallos. El límite es un número en la ejecución, no una cola que alguien opera: despliega el mismo escenario a lo largo de las sesiones que puedas permitirte y recoge los resultados a medida que llegan.",
+      text: "Consulta varios catálogos a la vez. Limita las sesiones simultáneas y recoge los resultados a medida que llegan.",
     },
     api: {
       title: "SDK de Python y API HTTP",
-      text: "Los mismos escenarios desde Python, o por HTTP plano donde no sobra un runtime de Node. Un comportamiento, tres puertas de entrada — el SDK de TypeScript, un cliente de Python y una petición que puedes enviar desde una consola — de modo que el escenario sigue siendo la parte que escribes una vez.",
+      text: "Ejecuta flujos desde Python o envía solicitudes HTTP desde tu servicio.",
     },
   },
   roadmap: {
     eyebrow: "HOJA DE RUTA",
     aria: "Hoja de ruta de Woryx",
-    titleTop: "Lo difícil ya está hecho.",
-    titleBottom: "Esto es lo que sigue.",
-    tabDescription: "Descripción",
-    tabCode: "Código",
-    sketch: "API propuesta — la forma aún puede cambiar.",
+    titleTop: "Qué puedes usar hoy",
+    titleBottom: "y qué viene después",
   },
   pricing: {
     eyebrow: "PRECIOS",
     aria: "Precios de Woryx",
-    titleTop: "Tres niveles.",
-    titleBottom: "Los números llegan después.",
-    lede: "Los precios y los límites aún no están publicados. Una fila sin etiqueta está activa hoy; «En desarrollo» y «Siguiente» significan lo mismo que en la hoja de ruta de arriba.",
-    priceTba: "Precio por definir",
+    titleTop: "De tu primer script",
+    titleBottom: "al uso en equipo",
+    priceCustom: "A convenir",
     plans: {
-      free: { tagline: "Todo lo disponible hoy." },
-      pro: {
-        tagline: "Gestión anti-bot y egreso propio, además de Free.",
-        inherits: "Todo lo de Free, más",
+      free: {
+        tagline: "Para explorar el SDK",
+        features: [
+          "1 clave",
+          "Perfil de Chrome sin emulación",
+          "Actualizaciones automáticas",
+        ],
       },
-      scale: {
-        tagline: "Muchos navegadores a la vez, controlados desde cualquier runtime.",
-        inherits: "Todo lo de Pro, más",
+      pro: {
+        tagline: "Para flujos que requieren iniciar sesión",
+        features: [
+          "Todo lo incluido en Free",
+          "Acceso con código de un solo uso (OTP)",
+          "Emulación del navegador Chrome",
+        ],
+      },
+      enterprise: {
+        tagline: "Para equipos con requisitos específicos",
+        features: [
+          "Todo lo incluido en Pro",
+          "Responsable de soporte dedicado",
+        ],
+        optionsLabel: "Opciones a convenir",
+        options: [
+          "Número de claves y límites de uso",
+          "Asistencia para integrar el SDK",
+          "Soporte prioritario y tiempos de respuesta (SLA)",
+          "Desarrollo de funciones a medida",
+          "Condiciones de licencia",
+        ],
       },
     },
   },
   request: {
     eyebrow: "SOLICITAR UNA DEMO",
-    titleTop: "Trae tu propio escenario.",
-    titleBottom: "Lo ejecutamos de principio a fin.",
-    lede: "Cuéntanos qué automatizas y lo recorremos contigo — inicio de sesión, catálogo, exportación y las partes que suelen romperse.",
+    titleTop: "¿Qué tarea le darías",
+    titleBottom: "a tu agente?",
+    lede: "Cuéntanos un caso concreto. En la demo veremos cómo iniciar sesión, recopilar datos y revisar las acciones del agente.",
   },
   form: {
     email: "Correo de trabajo",
     emailPlaceholder: "you@company.com",
     company: "Empresa",
     companyPlaceholder: "Dónde trabajas",
-    task: "¿Qué quieres automatizar?",
-    taskPlaceholder: "Flujos de acceso, exportaciones de catálogo, seguimiento de precios…",
+    task: "¿Qué debe hacer tu agente o script?",
+    taskPlaceholder: "Entrar al portal del proveedor y exportar las existencias por almacén a CSV.",
     consent: "Acepto que Woryx me contacte sobre esta solicitud.",
     submit: "Solicitar una demo",
     doneTitle: "Gracias — te contactaremos sobre tu demo.",

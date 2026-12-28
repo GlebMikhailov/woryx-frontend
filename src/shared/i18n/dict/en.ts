@@ -5,9 +5,9 @@
  */
 export const en = {
   meta: {
-    title: "Woryx — Browser automation that finishes the job",
+    title: "Woryx — Browser automation for AI agents and scripts",
     description:
-      "A headless Chrome driven from code: one-time codes land inside the running scenario, fingerprint profiles survive a move to another host, and every session leaves a trace you can replay.",
+      "Use Woryx and TypeScript to automate browser tasks without API access. Let AI agents fill out forms and compare data across systems, then review each session.",
   },
   header: {
     navLabel: "Site",
@@ -18,14 +18,14 @@ export const en = {
     language: "Language",
   },
   hero: {
-    ticker: ["HEADLESS CHROME", "OTP PASSTHROUGH", "SESSION TRACES"],
-    titleTop: "Browser automation",
-    titleBottom: "that finishes the job.",
-    sub: "Anti-detect by default: bot protection is no longer a problem.",
-    cta: "Request a demo",
+    ticker: ["HEADLESS CHROME", "TYPESCRIPT", "SESSION REPLAY"],
+    titleTop: "Give your AI agent a browser.",
+    titleBottom: "See every step.",
+    sub: "Automate work across web apps even without API access. Your agent can fill out forms and cross-check data across systems. Replay the session to review what it did.",
+    cta: "Watch the example",
   },
   footer: {
-    tagline: "Headless Chrome, driven from code",
+    tagline: "Browser automation for AI agents and scripts",
   },
   status: {
     shipped: "Shipped",
@@ -34,79 +34,97 @@ export const en = {
   },
   capabilities: {
     "headless-chrome": {
-      title: "Chrome without the window",
-      text: "Same rendering pipeline, same DOM as the real browser — there is simply nothing on screen. No display server, no virtual framebuffer, no desktop session to keep alive between runs. A scenario fits on the cheapest container you can rent, and shipping it is one process start instead of a machine with a monitor bolted to it.",
+      title: "Chrome in a container",
+      text: "Run Chrome on a server with the DOM you expect. Skip the desktop setup and virtual display.",
     },
     otp: {
-      title: "OTP and SMS passthrough",
-      text: "The code lands inside the running scenario, so sign-in completes while nobody is watching. Nothing polls a mailbox on the side, nothing waits for a person to read six digits off a phone: the session asks for the code, gets it, and carries on to the next page.",
+      title: "One-time code delivery",
+      text: "Woryx sends the code straight to the running workflow so sign-in can finish without someone typing it in.",
     },
     profiles: {
-      title: "Portable fingerprint profiles",
-      text: "Platform, timezone and canvas pin to the profile, not the machine — move it to another host and nothing shifts. The same identity keeps its history across a laptop, a CI runner and a rented box, so a rescheduled run does not arrive looking like a device nobody has ever seen.",
+      title: "Portable profiles",
+      text: "Move a workflow from your laptop to a server. The profile keeps its platform, time zone and canvas settings.",
     },
     traces: {
-      title: "Session traces",
-      text: "Every run writes a JSONL trace, so a broken session gets replayed instead of argued about. One line per event, each with its own timestamp: what was read, what was clicked, what the page looked like at that moment. Attach the file to a ticket and the failure is reproducible without a screen recording.",
+      title: "Session replay",
+      text: "Did your agent pick the wrong product? Replay the session to see the page at the moment it clicked. Each event gets a timestamp in the JSONL trace.",
     },
     challenges: {
-      title: "Anti-bot challenge handling",
-      text: "Managed challenges and interstitials get recognised and driven through — not waited out with a sleep and a hope. The scenario never branches on a challenge appearing; the run simply continues on the other side of it, and the trace records which one it passed.",
+      title: "Site verification checks",
+      text: "Woryx recognizes verification pages and records them in the trace so you can see exactly when the site requested a check.",
     },
     proxies: {
       title: "Proxy pools and rotation",
-      text: "Egress per session, with the rotation policy declared next to the scenario that needs it. A pool is named once and reused everywhere, so a hundred sessions do not leave through one exit address by accident — and a burned one drops out of the rotation without a redeploy.",
+      text: "Assign a proxy pool to each session and define rotation rules alongside your workflow.",
     },
     concurrency: {
       title: "Parallel sessions",
-      text: "One workflow, many browsers at once, with a concurrency cap and retries handling the failures. The cap is a number in the run, not a queue somebody operates: fan the same scenario out across the sessions you can afford and collect results as they land.",
+      text: "Check several catalogs at once. Set a session limit and collect results as each browser finishes.",
     },
     api: {
       title: "Python SDK and HTTP API",
-      text: "The same scenarios from Python, or over plain HTTP where there is no Node runtime to spare. One behaviour, three front doors — the TypeScript SDK, a Python client, and a request you can send from a shell — so the scenario stays the part you write once.",
+      text: "Run browser workflows from Python or send HTTP requests from your service.",
     },
   },
   roadmap: {
     eyebrow: "ROADMAP",
     aria: "Woryx roadmap",
-    titleTop: "The hard parts are done.",
-    titleBottom: "Here is what is next.",
-    tabDescription: "Description",
-    tabCode: "Code",
-    sketch: "Proposed API — the shape may still change.",
+    titleTop: "Available today",
+    titleBottom: "and coming next",
   },
   pricing: {
     eyebrow: "PRICING",
     aria: "Woryx pricing",
-    titleTop: "Three tiers.",
-    titleBottom: "Numbers come later.",
-    lede: "Prices and limits are not published yet. A row without a label is live today; Building and Next mean what they mean in the roadmap above.",
-    priceTba: "Pricing TBA",
+    titleTop: "From your first script",
+    titleBottom: "to team adoption",
+    priceCustom: "Custom pricing",
     plans: {
-      free: { tagline: "Everything that ships today." },
-      pro: {
-        tagline: "Anti-bot handling and your own egress, on top of Free.",
-        inherits: "Everything in Free, plus",
+      free: {
+        tagline: "Explore the SDK",
+        features: [
+          "1 key",
+          "Chrome profile without emulation",
+          "Automatic updates",
+        ],
       },
-      scale: {
-        tagline: "Many browsers at once, driven from any runtime.",
-        inherits: "Everything in Pro, plus",
+      pro: {
+        tagline: "Automate workflows that require sign-in",
+        features: [
+          "Everything in Free",
+          "One-time passcode (OTP) sign-in",
+          "Chrome browser emulation",
+        ],
+      },
+      enterprise: {
+        tagline: "For teams with specific requirements",
+        features: [
+          "Everything in Pro",
+          "Dedicated support manager",
+        ],
+        optionsLabel: "Options to discuss",
+        options: [
+          "Key counts and usage limits",
+          "SDK integration assistance",
+          "Priority support and response times (SLA)",
+          "Custom feature development",
+          "Licensing terms",
+        ],
       },
     },
   },
   request: {
     eyebrow: "REQUEST A DEMO",
-    titleTop: "Bring your own scenario.",
-    titleBottom: "We will run it end to end.",
-    lede: "Tell us what you automate and we will walk through it with you — sign-in, catalog, export, and the parts that usually break.",
+    titleTop: "What should your agent",
+    titleBottom: "do in the browser?",
+    lede: "Bring one task to the demo. We’ll walk through how your agent signs in, gathers data and leaves a trace you can review.",
   },
   form: {
     email: "Work email",
     emailPlaceholder: "you@company.com",
     company: "Company",
     companyPlaceholder: "Where you work",
-    task: "What do you want to automate?",
-    taskPlaceholder: "Sign-in flows, catalog exports, price monitoring…",
+    task: "What should your agent or script do?",
+    taskPlaceholder: "Sign in to our supplier portal and export stock levels by warehouse to CSV.",
     consent: "I agree to Woryx contacting me about this request.",
     submit: "Request a demo",
     doneTitle: "Thanks — we will be in touch about your demo.",

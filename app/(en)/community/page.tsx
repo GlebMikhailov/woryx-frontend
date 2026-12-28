@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
-import { CommunityPage } from "@/pages/community";
+import { forumUrl } from "@/shared/config/forum";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Community — Woryx",
-  description:
-    "The Woryx forum and chat are not open yet. Until they are, a demo request is the shortest way to reach us.",
-};
+export const dynamic = "force-dynamic";
 
-export default CommunityPage;
+export default function Community() {
+  redirect(forumUrl().href);
+}

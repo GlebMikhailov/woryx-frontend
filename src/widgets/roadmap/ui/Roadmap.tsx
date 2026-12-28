@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import type { Messages } from "@/shared/i18n/messages";
-import { CodeBlock } from "@/shared/ui/code-block";
 import { stages } from "../model/roadmap";
 import type { Stage } from "../model/roadmap";
 import { scenes } from "./Scenes";
@@ -15,79 +14,28 @@ type RoadmapProps = {
   capabilities: Messages["capabilities"];
 };
 
-type TabId = "text" | "code";
-
 function StageCard({
   stage,
   capability,
   statusLabel,
-  copy,
   live,
 }: {
   stage: Stage;
   capability: Messages["capabilities"][keyof Messages["capabilities"]];
   statusLabel: string;
-  copy: RoadmapProps["copy"];
   live: boolean;
 }) {
-  const [tab, setTab] = useState<TabId>("text");
   const Scene = scenes[stage.id];
-  const tabs: { id: TabId; label: string }[] = [
-    { id: "text", label: copy.tabDescription },
-    { id: "code", label: copy.tabCode },
-  ];
 
   return (
     <article className={styles.card}>
-      <header className={styles.head}>
-        <span className={styles.status}>{statusLabel}</span>
-        <h3 className={styles.title}>{capability.title}</h3>
-      </header>
+      <div className={styles.body}>
+        <header className={styles.head}>
+          <span className={styles.status}>{statusLabel}</span>
+          <h3 className={styles.title}>{capability.title}</h3>
+        </header>
 
-      <div className={styles.tabs} role="tablist" aria-label={capability.title}>
-        {tabs.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            id={`${stage.id}-${item.id}-tab`}
-            aria-controls={`${stage.id}-${item.id}-panel`}
-            aria-selected={tab === item.id}
-            data-active={tab === item.id}
-            className={styles.tab}
-            onClick={() => setTab(item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Both panels stay mounted and stacked so the card does not jump when
-          the tab changes. */}
-      <div className={styles.panels}>
-        <div
-          className={styles.panel}
-          role="tabpanel"
-          id={`${stage.id}-text-panel`}
-          aria-labelledby={`${stage.id}-text-tab`}
-          data-active={tab === "text"}
-        >
-          <p className={styles.text}>{capability.text}</p>
-        </div>
-        <div
-          className={styles.panel}
-          role="tabpanel"
-          id={`${stage.id}-code-panel`}
-          aria-labelledby={`${stage.id}-code-tab`}
-          data-active={tab === "code"}
-        >
-          {stage.sketch ? (
-            <p className={styles.sketch}>{copy.sketch}</p>
-          ) : null}
-          {stage.code.map((block) => (
-            <CodeBlock key={block.lang} lang={block.lang} lines={block.lines} />
-          ))}
-        </div>
+        <p className={styles.text}>{capability.text}</p>
       </div>
 
       {Scene ? (
@@ -160,21 +108,12 @@ export function Roadmap({ copy, status, capabilities }: RoadmapProps) {
             className={styles.item}
             data-status={stage.status}
             data-stage={stage.id}
-            data-side={index % 2 === 0 ? "left" : "right"}
-            style={
-              {
-                "--r": Math.floor(index / 2) + 1,
-                "--c": index % 2 === 0 ? 1 : 3,
-                "--i": index,
-              } as CSSProperties
-            }
+            style={{ "--i": index } as CSSProperties}
           >
-            <span className={styles.node} aria-hidden="true" />
             <StageCard
               stage={stage}
               capability={capabilities[stage.id]}
               statusLabel={status[stage.status]}
-              copy={copy}
               live={Boolean(live[stage.id])}
             />
           </li>

@@ -43,37 +43,45 @@ function Chrome({ x, y, w }: { x: number; y: number; w: number }) {
   );
 }
 
+/* Deliberately static: the point is the price of the box, not a transition. */
 function HeadlessChrome({ live }: { live: boolean }) {
   return (
     <Scene
       live={live}
-      label="A browser window whose toolbar dissolves while the page keeps running"
+      label="A large server rack needing 4 vCPU and 8 GB of RAM, struck out, next to a small one running the same page on 1 vCPU and 2 GB"
     >
-      <rect x="14" y="12" width="212" height="100" rx="8" className={styles.panel} />
-      <g className={styles.dissolve}>
-        <path
-          d="M14 20a8 8 0 0 1 8-8h196a8 8 0 0 1 8 8v12H14z"
-          className={styles.bar}
-        />
-        <Chrome x={20} y={14} w={200} />
+      <g className={styles.struck}>
+        <rect x="22" y="18" width="64" height="70" rx="5" className={styles.panel} />
+        {[26, 46, 66].map((y) => (
+          <g key={y}>
+            <rect x="28" y={y} width="52" height="14" rx="3" className={styles.slot} />
+            <circle cx="35" cy={y + 7} r="2.2" className={styles.ghost} />
+            <circle cx="42" cy={y + 7} r="2.2" className={styles.ghost} />
+            <rect x="52" y={y + 5} width="22" height="4" rx="2" className={styles.ghost} />
+          </g>
+        ))}
+        <text x="86" y="14" textAnchor="end" className={styles.mono}>
+          $$$
+        </text>
+        <text x="54" y="104" textAnchor="middle" className={styles.mono}>
+          4 vCPU · 8 GB RAM
+        </text>
       </g>
-      <rect
-        x="14"
-        y="12"
-        width="212"
-        height="100"
-        rx="8"
-        className={`${styles.strokePink} ${styles.dashDissolve}`}
-        style={vars({ "--d": "0.35s" })}
-      />
-      <rect x="30" y="44" width="92" height="8" rx="4" className={styles.ghost} />
-      <rect x="30" y="60" width="146" height="8" rx="4" className={styles.ghost} />
-      <rect x="30" y="76" width="64" height="8" rx="4" className={styles.ghost} />
-      <rect x="30" y="90" width="46" height="11" rx="5.5" className={styles.mint} />
-      <g className={styles.sweep} style={vars({ "--dx": "-72px", "--dy": "28px", "--dur": "5s" })}>
-        <path d="M120 56l16 6-7 2-3 7z" className={styles.pink} />
-      </g>
-      <text x="226" y="126" textAnchor="end" className={`${styles.mono} ${styles.appear}`} style={vars({ "--d": "2.6s", "--dur": "7s" })}>
+      <path d="M14 12L92 90" className={styles.strike} />
+
+      <rect x="158" y="52" width="64" height="36" rx="6" className={styles.panel} />
+      <rect x="158" y="52" width="64" height="36" rx="6" className={styles.strokeMint} />
+      <rect x="166" y="60" width="30" height="4" rx="2" className={styles.ghost} />
+      <rect x="166" y="69" width="44" height="4" rx="2" className={styles.ghost} />
+      <rect x="166" y="78" width="18" height="5" rx="2.5" className={styles.mint} />
+      <text x="222" y="46" textAnchor="end" className={`${styles.mono} ${styles.mint}`}>
+        $
+      </text>
+      <text x="188" y="104" textAnchor="middle" className={styles.mono}>
+        1 vCPU · 2 GB RAM
+      </text>
+
+      <text x="120" y="124" textAnchor="middle" className={styles.mono}>
         no window, same page
       </text>
     </Scene>

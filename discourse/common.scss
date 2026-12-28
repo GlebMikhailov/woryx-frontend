@@ -1,0 +1,179 @@
+$iris: url("data:image/svg+xml;base64,__IRIS__");
+$pink: #ff70bb;
+$mint: #00cdab;
+$line: #39303a;
+$mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+:root {
+  --font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  --heading-font-family: var(--font-family);
+  --d-border-radius: 9px;
+  --d-button-border-radius: 9px;
+  --d-input-border-radius: 9px;
+  --content-border-color: #{$line};
+  --sidebar-border-color: #{$line};
+  --sidebar-active-color: #ffd2e8;
+  --sidebar-active-background: #392132;
+  --sidebar-hover-background: #261c27;
+}
+
+body {
+  background-image: radial-gradient(ellipse at 87% 20%, #32162966, transparent 52%);
+  background-attachment: fixed;
+}
+
+code, pre, .sidebar-section-header-text, .topic-list th {
+  font-family: $mono;
+}
+
+.d-header {
+  background: linear-gradient(#2b222cde, #151116ed);
+  backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid $line;
+  box-shadow: 0 6px 24px #08060a42;
+
+  .title a:has(#site-logo) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #f6f1f3;
+
+    &::before {
+      content: "";
+      width: 26px;
+      height: 26px;
+      background: $iris center / contain no-repeat;
+      filter: drop-shadow(0 0 7px #ff70bb80);
+    }
+    &::after {
+      content: "Woryx";
+      font: 750 23px/1 var(--font-family);
+      letter-spacing: -1.2px;
+    }
+    #site-logo {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+  }
+  .btn-primary { border-radius: 999px; padding-inline: 16px; }
+}
+
+.btn.btn-primary {
+  background: linear-gradient(#ffffff22, transparent 60%), #ff70bb2b;
+  color: #ffd2e8;
+  border: 1px solid #ff70bb70;
+  font-weight: 650;
+
+  .d-icon { color: inherit; }
+  &:hover, &:focus-visible {
+    color: white;
+    background-color: #ff70bb55;
+    border-color: $pink;
+  }
+}
+
+.sidebar-section-header-text, .topic-list th {
+  font-size: 11px;
+  letter-spacing: 1.15px;
+  text-transform: uppercase;
+  color: #b6a4b4;
+}
+
+.sidebar-section-link-wrapper .sidebar-section-link.active .d-icon,
+.nav-pills > li > a.active { color: $pink; }
+
+.welcome-banner {
+  isolation: isolate;
+  position: relative;
+  margin-block: 22px;
+  border: 1px solid $line;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 10%, #371e32, #171219 78%);
+
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+  &::before {
+    background: radial-gradient(circle, #ff91c866 1px, transparent 1.4px) center / 22px 22px;
+    mask-image: radial-gradient(ellipse, transparent 30%, black 90%);
+  }
+  &::after {
+    background: $iris 99% center / auto 125% no-repeat;
+    opacity: 0.06;
+  }
+  .welcome-banner__title {
+    font-size: clamp(26px, 3vw, 44px);
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+    &::before {
+      content: "BROWSER AUTOMATION";
+      display: block;
+      color: $mint;
+      font: 12px/1.5 $mono;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+  }
+  .search-input {
+    background: #100e12;
+    border: 1px solid #654359;
+    border-radius: 12px;
+    &:focus-within { border-color: $pink; }
+  }
+}
+
+.alert.alert-emails-disabled {
+  background: #00cdab0d;
+  border: 1px solid #00cdab36;
+  color: #a7cfc9;
+  border-radius: 9px;
+  font-size: 0.85em;
+  line-height: 1.5;
+}
+
+.topic-list .main-link a.title {
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  &:hover { color: $pink; }
+}
+.topic-list .topic-excerpt, .topic-list .topic-excerpt-more { color: #b9afb9; }
+.topic-list tbody tr:hover { background: #ff70bb08; }
+.topic-body .cooked blockquote {
+  border-inline-start-color: $pink;
+  background: #291d28;
+  border-radius: 0 9px 9px 0;
+}
+.topic-body .cooked pre {
+  background: #19141c;
+  border: 1px solid $line;
+  border-radius: 10px;
+}
+@media (max-width: 600px) {
+  .navigation-topics:not(.welcome-banner--visible) .list-controls::before {
+    content: "Woryx Community";
+    display: block;
+    padding: 21px 16px;
+    margin-bottom: 14px;
+    border-radius: 13px;
+    border: 1px solid $line;
+    background:
+      $iris right 16px center / 36px no-repeat,
+      radial-gradient(circle, #ff91c837 1px, transparent 1.4px) center / 17px 17px,
+      linear-gradient(110deg, #281926, #19131a);
+    font-size: 21px;
+    font-weight: 650;
+    letter-spacing: -0.05em;
+  }
+  .d-header .btn-primary { padding-inline: 10px; }
+  .d-header .title a:has(#site-logo)::after { font-size: 20px; }
+  .d-header .title a:has(#site-logo)::before { width: 21px; height: 21px; }
+}

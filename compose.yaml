@@ -1,0 +1,64 @@
+name: woryx-community
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_USER: discourse
+      POSTGRES_PASSWORD: local-only
+      POSTGRES_DB: discourse
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "discourse"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  forum:
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    image: discourse/discourse:2026.7.7
+    ports:
+      - "127.0.0.1:4200:80"
+    environment:
+      DISCOURSE_DB_HOST: db
+      DISCOURSE_DB_USERNAME: discourse
+      DISCOURSE_DB_PASSWORD: local-only
+      DISCOURSE_DB_NAME: discourse
+      DISCOURSE_REDIS_HOST: redis
+      DISCOURSE_HOSTNAME: localhost
+      DISCOURSE_PORT: "4200"
+      DISCOURSE_TITLE: Woryx Community
+      DISCOURSE_DISABLE_EMAILS: "yes"
+      DISCOURSE_FORCE_HTTPS: "false"
+      DISCOURSE_DEVELOPER_EMAILS: admin@woryx.test
+      DISCOURSE_ENABLE_PASSKEYS: "false"
+      DISCOURSE_ALLOW_PASSKEYS_FOR_2FA: "false"
+      DISCOURSE_ENABLE_LOCAL_LOGINS: "false"
+      DISCOURSE_ENABLE_LOCAL_LOGINS_VIA_EMAIL: "false"
+      DISCOURSE_ENABLE_LOCAL_LOGINS_VIA_CODE: "false"
+      DISCOURSE_ENABLE_DISCOURSE_CONNECT: "true"
+      DISCOURSE_DISCOURSE_CONNECT_URL: "${WORYX_ORIGIN:-http://localhost:3100}/auth/discourse"
+      DISCOURSE_DISCOURSE_CONNECT_SECRET: "${DISCOURSE_CONNECT_SECRET:?Run npm run community:up}"
+      DISCOURSE_AUTH_OVERRIDES_EMAIL: "true"
+      UNICORN_WORKERS: "1"
+    volumes:
+      - data:/shared
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost/srv/status"]
+      interval: 10s
+      timeout: 5s
+      start_period: 8m
+      retries: 5
+volumes:
+  postgres:
+  data:
